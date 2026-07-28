@@ -1,0 +1,6 @@
+{
+  "name": "FinNova Enterprise - Smart AI Financial Hub",
+  "description": "Aplikasi keuangan & finansial perusahaan smart AI dengan real-time reporting, integrasi API pihak ketiga, peramalan kas, auditor faktur & tampilan multi-perangkat.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

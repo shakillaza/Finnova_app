@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { LayoutDashboard, Receipt, FileSpreadsheet, Bot, Menu } from "lucide-react";
 import { Header } from "./components/Header";
 import { Sidebar } from "./components/Sidebar";
 import { NativeDeviceFrame } from "./components/NativeDeviceFrame";
@@ -32,6 +33,7 @@ import { ActiveTab, DeviceViewMode, Transaction, Invoice, WebhookLog } from "./t
 export default function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>("dashboard");
   const [deviceMode, setDeviceMode] = useState<DeviceViewMode>("desktop");
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   // State Data
   const [metrics, setMetrics] = useState(INITIAL_METRICS);
@@ -94,16 +96,19 @@ export default function App() {
         onOpenNewInvoice={() => setIsNewInvoiceOpen(true)}
         onOpenAIChat={() => setActiveTab("ai-cfo")}
         notificationCount={unpaidInvoicesCount}
+        onToggleMobileMenu={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
       />
 
       {/* Frame Wrapper for PC / Tablet / Mobile Views */}
       <NativeDeviceFrame deviceMode={deviceMode}>
-        <div className="flex flex-col lg:flex-row min-h-[calc(100vh-61px)]">
+        <div className="flex flex-col lg:flex-row min-h-[calc(100vh-61px)] pb-16 lg:pb-0 relative">
           {/* Left Enterprise Navigation */}
           <Sidebar
             activeTab={activeTab}
             setActiveTab={setActiveTab}
             unpaidInvoicesCount={unpaidInvoicesCount}
+            isMobileOpen={isMobileMenuOpen}
+            onCloseMobile={() => setIsMobileMenuOpen(false)}
           />
 
           {/* Main Content Body */}
@@ -161,6 +166,68 @@ export default function App() {
           </main>
         </div>
       </NativeDeviceFrame>
+
+      {/* Mobile Bottom Quick Navigation Bar (Sticky on Mobile/Tablet screens) */}
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-slate-950/95 backdrop-blur-xl border-t border-slate-800/80 px-2 py-2 flex items-center justify-around shadow-2xl">
+        <button
+          onClick={() => setActiveTab("dashboard")}
+          className={`flex flex-col items-center gap-1 py-1 px-3 rounded-xl transition-all ${
+            activeTab === "dashboard"
+              ? "text-blue-400 font-bold bg-blue-950/50 border border-blue-800/40"
+              : "text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <LayoutDashboard className="w-5 h-5" />
+          <span className="text-[10px]">Ringkasan</span>
+        </button>
+
+        <button
+          onClick={() => setActiveTab("transactions")}
+          className={`flex flex-col items-center gap-1 py-1 px-3 rounded-xl transition-all ${
+            activeTab === "transactions"
+              ? "text-blue-400 font-bold bg-blue-950/50 border border-blue-800/40"
+              : "text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <Receipt className="w-5 h-5" />
+          <span className="text-[10px]">Transaksi</span>
+        </button>
+
+        <button
+          onClick={() => setActiveTab("invoices")}
+          className={`relative flex flex-col items-center gap-1 py-1 px-3 rounded-xl transition-all ${
+            activeTab === "invoices"
+              ? "text-blue-400 font-bold bg-blue-950/50 border border-blue-800/40"
+              : "text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <FileSpreadsheet className="w-5 h-5" />
+          <span className="text-[10px]">Faktur</span>
+          {unpaidInvoicesCount > 0 && (
+            <span className="absolute top-1 right-2 w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+          )}
+        </button>
+
+        <button
+          onClick={() => setActiveTab("ai-cfo")}
+          className={`flex flex-col items-center gap-1 py-1 px-3 rounded-xl transition-all ${
+            activeTab === "ai-cfo"
+              ? "text-amber-300 font-bold bg-amber-950/40 border border-amber-800/40 shadow-sm shadow-amber-500/10"
+              : "text-slate-400 hover:text-amber-200"
+          }`}
+        >
+          <Bot className="w-5 h-5 text-amber-400" />
+          <span className="text-[10px]">AI CFO</span>
+        </button>
+
+        <button
+          onClick={() => setIsMobileMenuOpen(true)}
+          className="flex flex-col items-center gap-1 py-1 px-3 rounded-xl text-slate-400 hover:text-slate-100 transition-all"
+        >
+          <Menu className="w-5 h-5 text-cyan-400" />
+          <span className="text-[10px]">Menu</span>
+        </button>
+      </div>
 
       {/* Modals */}
       <NewTransactionModal

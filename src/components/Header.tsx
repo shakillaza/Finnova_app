@@ -13,6 +13,7 @@ import {
   ChevronDown,
   Globe,
   CheckCircle2,
+  Menu,
 } from "lucide-react";
 import { DeviceViewMode, ActiveTab } from "../types";
 import { formatIDR } from "../utils/formatters";
@@ -25,6 +26,7 @@ interface HeaderProps {
   onOpenNewInvoice: () => void;
   onOpenAIChat: () => void;
   notificationCount: number;
+  onToggleMobileMenu?: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -35,6 +37,7 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenNewInvoice,
   onOpenAIChat,
   notificationCount,
+  onToggleMobileMenu,
 }) => {
   const [fxRates, setFxRates] = useState<{ USD: number; EUR: number; SGD: number }>({
     USD: 16250,
@@ -77,6 +80,15 @@ export const Header: React.FC<HeaderProps> = ({
         {/* Left Side: Brand Logo & Company Selector */}
         <div className="flex items-center justify-between lg:justify-start gap-4">
           <div className="flex items-center gap-3">
+            {/* Mobile Hamburger Drawer Trigger */}
+            <button
+              onClick={onToggleMobileMenu}
+              className="lg:hidden p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:bg-slate-800 transition-colors"
+              title="Buka Menu Navigasi"
+            >
+              <Menu className="w-5 h-5 text-blue-400" />
+            </button>
+
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 via-indigo-600 to-cyan-500 p-0.5 shadow-lg shadow-blue-500/20 flex items-center justify-center">
               <div className="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
                 <Building2 className="w-5 h-5 text-cyan-400" />
